@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { StageScreen } from './stages/StageScreen'
+import { CompleteScreen, type Completion } from './stages/CompleteScreen'
 import { RecordScreen } from './records/RecordScreen'
 import { TechTree } from './tree/TechTree'
 import { INITIAL_BUILDINGS, LANDMARKS, sightRadius, type Building } from './game/data'
@@ -10,7 +11,8 @@ import { BottomPanel, Minimap, ObjectivePanel, TopHud, type Track } from './hud/
 export default function App() {
   const [buildings, setBuildings] = useState<Building[]>(INITIAL_BUILDINGS)
   const [selectedId, setSelectedId] = useState<string | null>(null)
-  const [toast, setToast] = useState('')
+  const [completion, setCompletion] = useState<Completion | null>(null)
+  const [risingId, setRisingId] = useState<string | null>(null)
   const [track, setTrack] = useState<Track>('web')
   const [stagesFor, setStagesFor] = useState<string | null>(null)
   const closeStages = useCallback(() => setStagesFor(null), [])
@@ -20,7 +22,7 @@ export default function App() {
   const closeRecords = useCallback(() => setRecordsFor(null), [])
   const [treeOpen, setTreeOpen] = useState(false)
   const closeTree = useCallback(() => setTreeOpen(false), [])
-  const anyDialog = !!stageBuilding || recordsFor !== null || treeOpen
+  const anyDialog = !!stageBuilding || recordsFor !== null || treeOpen || !!completion
 
   const onMenu = (m: string) => {
     if (m === '기록') setRecordsFor('')
@@ -38,9 +40,17 @@ export default function App() {
   const build = (id: string) => {
     const target = buildings.find((b) => b.id === id)
     if (!target || target.stage >= target.stages.length) return
-    setBuildings((bs) => bs.map((b) => (b.id === id ? { ...b, stage: b.stage + 1 } : b)))
-    setToast(`${target.node} ${target.stage + 1}단계 완성 · ${target.stages[target.stage].after}`)
-    window.setTimeout(() => setToast(''), 2600)
+    const next = buildings.map((b) => (b.id === id ? { ...b, stage: b.stage + 1 } : b))
+    // 이번 단계로 새로 보이게 된 건물·랜드마크
+    const src = (bs: Building[]) => bs.filter((b) => b.stage > 0).map((b) => ({ i: b.i, j: b.j, r: sightRadius(b) }))
+    const before = src(buildings)
+    const after = src(next)
+    const revealed = [...buildings, ...LANDMARKS]
+      .filter((p) => p.id !== id && sightAt(p.i, p.j, before) !== 'visible' && sightAt(p.i, p.j, after) === 'visible')
+      .map((p) => ('revealedName' in p ? p.revealedName : p.name))
+    setBuildings(next)
+    setStagesFor(null)
+    setCompletion({ buildingId: id, stageIndex: target.stage, revealed })
   }
 
   const goals = useMemo(() => {
@@ -60,7 +70,7 @@ export default function App() {
       <h1 className="visually-hidden">CODECRAFT 마을 지도</h1>
       {track === 'web' ? (
         <>
-          <VillageMap buildings={buildings} landmarks={LANDMARKS} selectedId={selectedId} onSelect={setSelectedId} />
+          <VillageMap buildings={buildings} landmarks={LANDMARKS} selectedId={selectedId} onSelect={setSelectedId} risingId={risingId} />
           <ObjectivePanel goals={goals} />
           <Minimap buildings={buildings} />
           {selectedId && (
@@ -82,11 +92,20 @@ export default function App() {
         <TechTree buildings={buildings} landmarks={LANDMARKS} onClose={closeTree} onShowOnMap={(id) => { setSelectedId(id); setTreeOpen(false) }} />
       )}
       {recordsFor !== null && <RecordScreen buildings={buildings} initialBuildingId={recordsFor || undefined} onClose={closeRecords} />}
-      <div role="status" aria-live="polite" style={{ position: 'absolute', top: 76, left: '50%', transform: 'translateX(-50%)', zIndex: 11, pointerEvents: 'none' }}>
-        {toast && (
-          <div className="pixel-panel" style={{ padding: '10px 20px', fontWeight: 700, fontSize: 'var(--fs-body)', color: 'var(--gold)' }}>{toast}</div>
-        )}
-      </div>
+      {completion && (() => {
+        const cb = buildings.find((b) => b.id === completion.buildingId)
+        if (!cb) return null
+        const close = () => {
+          setCompletion(null)
+          setSelectedId(cb.id)
+          setRisingId(cb.id)
+          window.setTimeout(() => setRisingId(null), 1200)
+        }
+        return (
+          <CompleteScreen building={cb} done={completion}
+            onNext={() => { setCompletion(null); setStagesFor(cb.id) }} onClose={close} />
+        )
+      })()}
     </main>
   )
 }

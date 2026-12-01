@@ -29,11 +29,12 @@ type Props = {
   landmarks: Landmark[]
   selectedId: string | null
   onSelect: (id: string | null) => void
+  risingId?: string | null
 }
 
 type Obj = { order: number; key: string; node: ReactNode }
 
-export function VillageMap({ buildings, landmarks, selectedId, onSelect }: Props) {
+export function VillageMap({ buildings, landmarks, selectedId, onSelect, risingId }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const [offset, setOffset] = useState({ x: 0, y: 0 })
   const drag = useRef<{ sx: number; sy: number; ox: number; oy: number; moved: boolean; on: boolean }>({ sx: 0, sy: 0, ox: 0, oy: 0, moved: false, on: false })
@@ -108,7 +109,7 @@ export function VillageMap({ buildings, landmarks, selectedId, onSelect }: Props
     if (sg === 'fog') continue
     const { x, y } = toScreen(b.i, b.j)
     const look = b.stage === 0 ? 'ghost' : 'solid'
-    objs.push({ order: b.i + b.j + 0.5, key: b.id, node: <BuildingSprite key={b.id} kind={b.kind} stage={b.stage} cx={x} cy={y} look={look} /> })
+    objs.push({ order: b.i + b.j + 0.5, key: b.id, node: <g key={b.id} className={b.id === risingId ? 'rise' : undefined} style={{ transformBox: 'fill-box', transformOrigin: 'bottom' }}><BuildingSprite kind={b.kind} stage={b.stage} cx={x} cy={y} look={look} /></g> })
     const top = topOf(b.kind, b.stage)
     const sel = b.id === selectedId
     labels.push(

@@ -137,3 +137,8 @@ button {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* 단계 완성 뒤 지도에서 건물이 솟아오르는 연출 */
+@keyframes rise { 0% { transform: scaleY(0.2); opacity: 0.3; } 70% { transform: scaleY(1.08); opacity: 1; } 100% { transform: scaleY(1); } }
+.rise { animation: rise 700ms cubic-bezier(.2,.8,.2,1); }
+@media (prefers-reduced-motion: reduce) { .rise { animation: none; } }

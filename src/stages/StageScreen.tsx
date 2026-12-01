@@ -190,7 +190,7 @@ export function StageScreen({ building: b, onClose, onBuild, onOpenRecords }: Pr
 }
 
 /** 전 / 지금 장면. 점프대는 장면 그림, 나머지는 건물 그림 */
-function BeforeAfter({ label, text, building, k, after }: { label: string; text: string; building: Building; k: number; after: boolean }) {
+export function BeforeAfter({ label, text, building, k, after }: { label: string; text: string; building: Building; k: number; after: boolean }) {
   return (
     <figure style={{ margin: 0, display: 'flex', flexDirection: 'column', gap: 6, border: after ? `2px solid ${BUILT}` : `2px dashed ${LINE}`, padding: 8, background: '#FFFDF8' }}>
       <figcaption style={{ ...cap, color: after ? BUILT : INK_SOFT }}>{label}</figcaption>
@@ -233,7 +233,7 @@ function JumpScene({ k, after }: { k: number; after: boolean }) {
 }
 
 /** 완성한 단계의 예측 질문 */
-function CheckpointQuiz({ q }: { q: NonNullable<Stage['checkpoint']> }) {
+export function CheckpointQuiz({ q }: { q: NonNullable<Stage['checkpoint']> }) {
   const [pick, setPick] = useState<number | null>(null)
   return (
     <fieldset style={{ margin: 0, border: `1px solid ${LINE}`, background: '#FFFDF8', padding: '12px 16px', display: 'flex', flexDirection: 'column', gap: 8 }}>
