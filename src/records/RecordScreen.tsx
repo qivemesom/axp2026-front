@@ -92,12 +92,12 @@ export function RecordScreen({ buildings, initialBuildingId, onClose }: Props) {
               <PixelTable
                 caption={`${focus.name} 단계별 기록`}
                 head={['단계', '상태', '실행해 본 횟수', '다시 시도', '힌트 사용', '멘토 도움', '걸린 시간', '가장 오래 막힌 곳']}
-                rows={focus.stages.flatMap((name, k) => {
+                rows={focus.stages.flatMap((st, k) => {
                   const r = recordFor(focus, k)
                   if (!r) return []
                   return [{
-                    key: name,
-                    first: <span style={{ fontWeight: 700, fontSize: 14, color: '#fff', background: r.done ? '#6E4A22' : '#B8862F', border: '2px solid #0E0C09', padding: '4px 10px' }}>{k + 1} · {name}</span>,
+                    key: st.title,
+                    first: <span style={{ fontWeight: 700, fontSize: 14, color: '#fff', background: r.done ? '#6E4A22' : '#B8862F', border: '2px solid #0E0C09', padding: '4px 10px' }}>{k + 1} · {st.title}</span>,
                     cells: [r.done ? '완성' : '짓는 중', r.runs, r.retries, r.hints, r.mentor, formatTime(r.seconds), r.stuck],
                     highlight: r.done ? -1 : 0,
                   }]

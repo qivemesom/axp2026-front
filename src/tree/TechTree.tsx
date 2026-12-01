@@ -30,8 +30,8 @@ function buildNodes(buildings: Building[], landmarks: Landmark[]): Node[] {
     return {
       id: b.id, name: b.name, branch: b.branch, era: 1, kind: b.kind, status, buildingId: b.id,
       detail: b.stage === 0
-        ? `설계도 · 첫 단계에서 ${b.learn[0]}`
-        : b.stage >= b.stages.length ? `${b.stages.length}단계 모두 완성` : `${b.stage}/${b.stages.length}단계 · 다음에 배우는 것: ${b.learn[b.stage]}`,
+        ? `설계도 · 첫 단계에서 배우는 것: ${b.stages[0].concepts.join(', ')}`
+        : b.stage >= b.stages.length ? `${b.stages.length}단계 모두 완성` : `${b.stage}/${b.stages.length}단계 · 다음: ${b.stages[b.stage].title} (${b.stages[b.stage].concepts.join(', ')})`,
     }
   })
   const extra: Node[] = [

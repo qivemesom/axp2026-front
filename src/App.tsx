@@ -39,7 +39,7 @@ export default function App() {
     const target = buildings.find((b) => b.id === id)
     if (!target || target.stage >= target.stages.length) return
     setBuildings((bs) => bs.map((b) => (b.id === id ? { ...b, stage: b.stage + 1 } : b)))
-    setToast(`${target.name} ${target.stage + 1}단계 완성 · ${target.learn[target.stage]}`)
+    setToast(`${target.node} ${target.stage + 1}단계 완성 · ${target.stages[target.stage].after}`)
     window.setTimeout(() => setToast(''), 2600)
   }
 

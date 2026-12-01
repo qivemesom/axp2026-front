@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { sightRadius, type Building, type Landmark } from '../game/data'
+import { SCAFFOLD_LABEL } from '../game/content'
 import { GRID, sightAt } from '../game/pixel'
 import { BuildingIcon } from '../map/BuildingSprite'
 
@@ -112,9 +113,9 @@ function SelectedBuilding({ b, onOpenStages }: { b: Building; onOpenStages: (id:
         ) : (
           <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '2px 12px', fontSize: 'var(--fs-body)' }}>
             <dt style={{ color: 'var(--text-muted)' }}>{b.stage === 0 ? '첫 단계' : '다음 단계'}</dt>
-            <dd style={{ margin: 0 }}>{b.stages[b.stage]}</dd>
+            <dd style={{ margin: 0 }}>{b.stages[b.stage].title} <span style={{ color: 'var(--text-muted)', fontSize: 'var(--fs-caption)' }}>· {SCAFFOLD_LABEL[b.stages[b.stage].scaffold]}</span></dd>
             <dt style={{ color: 'var(--text-muted)' }}>배우는 것</dt>
-            <dd style={{ margin: 0, fontWeight: 700 }}>{b.learn[b.stage]}</dd>
+            <dd style={{ margin: 0, fontWeight: 700 }}>{b.stages[b.stage].concepts.join(' · ')}</dd>
           </dl>
         )}
         <div style={{ marginTop: 4 }}>
