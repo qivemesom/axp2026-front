@@ -1,0 +1,139 @@
+/* CODECRAFT pixel design tokens (Figma axpfront1 기준) */
+:root {
+  --bg: #0b0c0e;
+  --panel: #1e1b16;
+  --panel-2: #2a251d;
+  --line: #6b5130;
+  --line-bright: #8a6a3b;
+  --bevel-light: rgba(160, 129, 76, 0.55);
+  --bevel-dark: rgba(0, 0, 0, 0.55);
+  --text: #efe6d2;
+  --text-muted: #b9ac92;
+  --gold: #f0cf7a;
+  --gold-deep: #b8862f;
+  --blue: #2f5d8a;
+  --blue-light: #7fb0de;
+  --green-ok: #9be3a6;
+  --ghost: #3fd35a;
+  --parchment: #e6d6b4;
+  --ink: #2b241a;
+
+  --font-ui: 'IBM Plex Sans KR', system-ui, sans-serif;
+  --font-pixel: 'Silkscreen', monospace;
+
+  color-scheme: dark;
+  font-family: var(--font-ui);
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:root {
+  --fs-title: 20px;
+  --fs-body: 15px;
+  --fs-caption: 13px;
+}
+
+/* 패널: 얇은 선 + 반투명 배경 (베벨은 버튼에만) */
+.pixel-panel {
+  background: rgba(24, 21, 17, 0.92);
+  border: 1px solid rgba(239, 230, 210, 0.16);
+  border-radius: 0;
+  color: var(--text);
+}
+
+.ghost-button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  cursor: pointer;
+}
+.ghost-button:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+.ghost-button:focus-visible { outline: 2px solid var(--gold); }
+
+@keyframes slide-up { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+.slide-up { animation: slide-up 180ms ease-out; }
+@media (prefers-reduced-motion: reduce) { .slide-up { animation: none; } }
+
+.pixel-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 2px solid #0e0c09;
+  border-radius: 0;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  background: var(--blue);
+  color: #fff;
+  box-shadow:
+    inset 2px 2px 0 rgba(127, 176, 222, 0.7),
+    inset -2px -3px 0 rgba(0, 0, 0, 0.7);
+}
+.pixel-button:active {
+  box-shadow:
+    inset -2px -2px 0 rgba(127, 176, 222, 0.7),
+    inset 2px 3px 0 rgba(0, 0, 0, 0.7);
+}
+.pixel-button--gold {
+  background: var(--gold-deep);
+  color: #1e1b16;
+  box-shadow:
+    inset 2px 2px 0 rgba(240, 207, 122, 0.8),
+    inset -2px -3px 0 rgba(0, 0, 0, 0.7);
+}
+.pixel-button--dark {
+  background: var(--panel-2);
+  color: var(--text);
+  min-height: 40px;
+  padding: 0 12px;
+  box-shadow:
+    inset 2px 2px 0 rgba(107, 81, 48, 0.9),
+    inset -2px -3px 0 rgba(0, 0, 0, 0.7);
+}
+.pixel-button:focus-visible,
+.map-hit:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+.pixel-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.pixel-number {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
